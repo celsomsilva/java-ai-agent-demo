@@ -1,6 +1,6 @@
 ## LLM Agent Java (Local LLaMA)
 
-> “A data scientist is not a button pusher.” — Prof. Luiz Paulo Fávero - USP
+> “A data scientist is not a button pusher.” - Prof. Luiz Paulo Fávero - USP
 
 This repository contains a **standalone Java example** demonstrating direct integration with a **local LLaMA-based LLM**.
 
@@ -41,6 +41,7 @@ llm-agent-java/
 
   README.md
   LICENSE
+  .gitignore
   .gitattributes
 ```
 
@@ -61,7 +62,7 @@ This project requires a **locally running LLaMA-compatible server** exposing an 
 http://localhost:8080
 
 
-Step 1 — Start the local LLM server
+Step 1 - Start the local LLM server
 Start a local LLaMA server (for example, using llama.cpp / llama-server) with a TinyLLaMA model.
 
 Example command:
@@ -75,7 +76,7 @@ Example command:
 The exact installation path and model location are environment-specific.
 	
 
-Step 2 — Run the Java application
+Step 2 - Run the Java application
 Once the LLM server is running, execute:
 
 ```bash
@@ -123,7 +124,26 @@ This project is inspired by concepts from the **"AI Agents in Java"** course by 
 The original examples rely on OpenAI API keys.
 In this repository, the code was reorganized and adapted to work with a **locally hosted LLaMA-compatible LLM (TinyLLaMA)**.
 
+
 ---
+
+
+### Architecture
+
+The local **llama-server** is **not** the application itself.
+
+It simply exposes an **OpenAI-compatible HTTP API**.
+
+The Java application acts as the client:
+- builds prompts programmatically
+- sends HTTP requests to the local LLM
+- receives JSON responses
+- processes the results inside the Java application
+
+The browser interface provided by `llama-server` is optional and is **not used** by this project.
+
+---
+
 
 ## Author
 
@@ -133,10 +153,12 @@ This project was developed by an engineer and data scientist with a background i
 * Bachelor of **Science in Electrical and Computer Engineering (UERJ)**
 * Special interest in statistical models, interpretability, and applied AI
 
----
 
+---
 
 ## Contact  
 
 - [LinkedIn](https://linkedin.com/in/celso-m-silva)  
 - Or open an [issue](https://github.com/celsomsilva/llm-agent-java/issues)
+
+
